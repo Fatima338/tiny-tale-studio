@@ -326,7 +326,7 @@ function render(){
   document.body.classList.toggle('editing',editing);
   var key=page.id, fresh=key!==lastRouteKey; lastRouteKey=key;
   $('#app').innerHTML=(editing?barHTML():'')+headerHTML()+'<main class="view'+(fresh?' enter':'')+'">'+page.blocks.map(sectionHTML).join('')+(editing?'<div class="wrap tools" style="justify-content:center;padding:30px 0">'+tool('s-add','+ Add Section to this page')+'</div>':'')+'</main>'+footerHTML()+
-   (editing||localStorage.getItem('tts_admin')==='true'?(editing?":'<button type="button" class="fab" data-act="edit-on">✏️ Edit Website</button>'):");
+  (editing||localStorage.getItem('tts_admin')==='true'?(editing?'':'<button type="button" class="fab" data-act="edit-on">✏️ Edit Website</button>'):'');
   renderPreview(oldScroll);
   document.title=page===state.pages[0]?state.brand.name:page.title+' | '+state.brand.name;
   sizeBar();
